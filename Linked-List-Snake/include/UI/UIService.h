@@ -4,6 +4,7 @@
 #include "Instructions/InstructionsScreenUIController.h"
 #include "UI/Credits/CreditsScreenUIController.h"
 #include "UI/Interface/IUIController.h"
+#include "UI/LevelSelection/LevelSelectionUIController.h"
 
 namespace UI
 {
@@ -14,12 +15,16 @@ namespace UI
 		MainMenu::MainMenuUIController* main_menu_controller;
 		Instructions::InstructionsScreenUIController* instructions_screen_ui_controller;
 		Credits::CreditsScreenUIController* credits_screen_ui_controller;
+		LevelSelection::LevelSelectionUIController* level_selection_ui_controller;
 
 
 		void createControllers();
 		void initializeControllers();
 		Interface::IUIController* getCurrentUIController();
+		void showLevelSelectionUI();
 		void destroy();
+
+		
 
 	public:
 		UIService();
@@ -29,5 +34,6 @@ namespace UI
 		void update();
 		void render();
 		void showScreen();
+
 	};
 }
