@@ -1,5 +1,5 @@
-#include "../../include/Global/ServiceLocator.h"
-#include "../../include/Main/GameService.h" // ? Include for GameState access
+#include "Global/ServiceLocator.h"
+#include "Main/GameService.h"
 
 namespace Global
 {
@@ -18,7 +18,7 @@ namespace Global
 
     ServiceLocator::~ServiceLocator()
     {
-        clearAllServices();
+        destroy();
     }
 
     ServiceLocator* ServiceLocator::getInstance()
@@ -40,7 +40,7 @@ namespace Global
         level_service = new Level::LevelService();
     }
 
-    void ServiceLocator::clearAllServices()
+    void ServiceLocator::destroy()
     {
         delete event_service;
         delete graphic_service;
@@ -64,7 +64,7 @@ namespace Global
         sound_service->initialize();
         ui_service->initialize();
         time_service->initialize();
-        level_service->initialize();
+        if (level_service) level_service->initialize();
     }
 
     void ServiceLocator::update()
@@ -72,22 +72,18 @@ namespace Global
         event_service->update();
         time_service->update();
 
-        // ? Use Main::GameService::getGameState()
+        
         if (Main::GameService::getGameState() == Main::GameState::GAMEPLAY)
-        {
             level_service->update();
-        }
     }
 
     void ServiceLocator::render()
     {
         graphic_service->render();
 
-        // ? Use Main::GameService::getGameState()
+        
         if (Main::GameService::getGameState() == Main::GameState::GAMEPLAY)
-        {
             level_service->render();
-        }
     }
 
     Event::EventService* ServiceLocator::getEventService()
@@ -115,14 +111,14 @@ namespace Global
         return time_service;
     }
 
-    Level::LevelService* ServiceLocator::getLevelService()
+    Level::LevelService* ServiceLocator::getLevelService() const
     {
-        return level_service;
+        return level_service; 
     }
 
     void ServiceLocator::deleteServiceLocator()
     {
-        clearAllServices();
+        destroy();
         delete instance;
         instance = nullptr;
     }

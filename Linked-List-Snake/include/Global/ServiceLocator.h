@@ -19,25 +19,27 @@ namespace Global
         Time::TimeService* time_service;
         Level::LevelService* level_service;
 
-        ServiceLocator();
-        ~ServiceLocator();
+        
 
         void createServices();
         void clearAllServices();
 
     public:
-        static ServiceLocator* getInstance();
+        ServiceLocator();
+        ~ServiceLocator();
 
+        static ServiceLocator* getInstance();
         void initialize();
         void update();
         void render();
+        void destroy();
 
         Event::EventService* getEventService();
         Graphics::GraphicService* getGraphicService();
         Sound::SoundService* getSoundService();
         UI::UIService* getUIService();
         Time::TimeService* getTimeService();
-        Level::LevelService* getLevelService();
+        Level::LevelService* getLevelService() const;
 
         void deleteServiceLocator();
     };
