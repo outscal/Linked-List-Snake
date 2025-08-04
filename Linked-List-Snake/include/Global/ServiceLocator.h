@@ -4,6 +4,8 @@
 #include "UI/UIService.h"
 #include "Sound/SoundService.h"
 #include "Time/TimeService.h"
+#include "Level/LevelService.h"
+#include "Main/GameService.h" 
 
 namespace Global
 {
@@ -15,25 +17,30 @@ namespace Global
         Sound::SoundService* sound_service;
         UI::UIService* ui_service;
         Time::TimeService* time_service;
+        Level::LevelService* level_service;
 
-        ServiceLocator();
-        ~ServiceLocator();
+        
 
         void createServices();
         void clearAllServices();
 
     public:
-        static ServiceLocator* getInstance();
+        ServiceLocator();
+        ~ServiceLocator();
 
+        static ServiceLocator* getInstance();
         void initialize();
         void update();
         void render();
+        void destroy();
 
         Event::EventService* getEventService();
         Graphics::GraphicService* getGraphicService();
         Sound::SoundService* getSoundService();
         UI::UIService* getUIService();
         Time::TimeService* getTimeService();
+        Level::LevelService* getLevelService() const;
+
         void deleteServiceLocator();
     };
 }

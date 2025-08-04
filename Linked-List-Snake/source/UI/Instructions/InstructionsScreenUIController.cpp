@@ -4,6 +4,7 @@
 #include "Sound/SoundService.h"
 #include "Event/EventService.h"
 #include "Global/Config.h"
+#include "Global/ServiceLocator.h"
 
 namespace UI
 {

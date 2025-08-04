@@ -11,6 +11,7 @@ namespace UI
 	using namespace Credits;
 	using namespace UIElement;
 	using namespace Interface;
+	using namespace LevelSelection; // Add this for namespace usage
 
 	UIService::UIService()
 	{
@@ -18,6 +19,7 @@ namespace UI
 		main_menu_controller = nullptr;
 		instructions_screen_ui_controller = nullptr;
 		credits_screen_ui_controller = nullptr;
+		level_selection_ui_controller = nullptr; // Initialize new controller
 
 		createControllers();
 	}
@@ -28,6 +30,7 @@ namespace UI
 		main_menu_controller = new MainMenuUIController();
 		instructions_screen_ui_controller = new InstructionsScreenUIController();
 		credits_screen_ui_controller = new CreditsScreenUIController();
+		level_selection_ui_controller = new LevelSelectionUIController(); // Create new controller
 
 	}
 
@@ -46,12 +49,16 @@ namespace UI
 	{
 		IUIController* ui_controller = getCurrentUIController();
 		if (ui_controller) ui_controller->update();
+		
+		level_selection_ui_controller->update(); // Update LevelSelection UI
 	}
 
 	void UIService::render()
 	{
 		IUIController* ui_controller = getCurrentUIController();
 		if (ui_controller) ui_controller->render();
+		
+		level_selection_ui_controller->render(); // Render LevelSelection UI
 	}
 
 	void UIService::showScreen()
@@ -66,6 +73,7 @@ namespace UI
 		main_menu_controller->initialize();
 		instructions_screen_ui_controller->initialize();
 		credits_screen_ui_controller->initialize();
+		level_selection_ui_controller->initialize(); // Initialize LevelSelection UI
 	}
 
 	IUIController* UIService::getCurrentUIController()
@@ -95,5 +103,11 @@ namespace UI
 		delete(main_menu_controller);
 		delete(instructions_screen_ui_controller);
 		delete(credits_screen_ui_controller);
+		delete(level_selection_ui_controller);
+	}
+
+	void UI::UIService::showLevelSelectionUI()
+	{
+		level_selection_ui_controller->show();
 	}
 }
