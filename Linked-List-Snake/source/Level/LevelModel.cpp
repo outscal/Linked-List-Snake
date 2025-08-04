@@ -2,21 +2,14 @@
 
 namespace Level {
 
-	LevelModel::LevelModel() {
+	LevelModel::LevelModel() = default;
 
+	LevelModel::~LevelModel() = default;
 
+	void LevelModel::initialize(int width, int height) {
 
-	}
-
-	LevelModel::~LevelModel() {
-
-
-
-	}
-
-	void LevelModel::initialize() {
-
-
+		cell_width = width / number_of_columns;
+		cell_height = height / number_of_rows;
 	}
 
 	void LevelModel::update() {
@@ -29,5 +22,13 @@ namespace Level {
 
 
 
+	}
+
+	float LevelModel::getCellWidth() {
+		return cell_width;
+	}
+
+	float LevelModel::getCellHeight() {
+		return cell_height;
 	}
 }

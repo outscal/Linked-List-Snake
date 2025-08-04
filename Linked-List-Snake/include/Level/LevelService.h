@@ -4,9 +4,9 @@
 
 namespace Level {
 
+	class LevelController; 
+	
 	class LevelService {
-
-
 
 	private:
 
@@ -20,18 +20,12 @@ namespace Level {
 		LevelService();
 		~LevelService();
 
-		
-
-		
-
 		void initialize();
 		void update();
 		void render();
 
 		void createLevel(LevelNumber level_to_load);
 
-
 	};
-
 
 }
