@@ -2,6 +2,8 @@
 #include "Graphics/GraphicService.h"
 #include "Event/EventService.h"
 #include "UI/UIService.h"
+#include "../../include/Global/ServiceLocator.h"
+
 
 namespace Main
 {

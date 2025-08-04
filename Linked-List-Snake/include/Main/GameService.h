@@ -1,6 +1,11 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-#include "Global/ServiceLocator.h"
+
+
+namespace Global   
+{
+	class ServiceLocator;
+}
 
 namespace Main
 {
