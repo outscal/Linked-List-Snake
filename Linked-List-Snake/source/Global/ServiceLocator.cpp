@@ -7,7 +7,8 @@ namespace Global
 	using namespace Sound;
 	using namespace UI;
 	using namespace Time;
-
+	using namespace Level;
+	using namespace Player;
 	ServiceLocator::ServiceLocator()
 	{
 		graphic_service = nullptr;
@@ -15,6 +16,8 @@ namespace Global
 		sound_service = nullptr;
 		ui_service = nullptr;
 		time_service = nullptr;
+		level_service = nullptr;
+		player_service = nullptr;
 
 		createServices();
 	}
@@ -28,6 +31,8 @@ namespace Global
 		sound_service = new SoundService();
 		ui_service = new UIService();
 		time_service = new TimeService();
+		level_service = new LevelService();
+		player_service = new PlayerService();
 	}
 
 	void ServiceLocator::initialize()
@@ -37,6 +42,8 @@ namespace Global
 		event_service->initialize();
 		ui_service->initialize();
 		time_service->initialize();
+		level_service->initialize();
+		player_service->initialize();
 	}
 
 	void ServiceLocator::update()
@@ -45,12 +52,17 @@ namespace Global
 		event_service->update();
 		ui_service->update();
 		time_service->update();
+		// level serive.
+		level_service->update();
+		player_service->update();
 	}
 
 	void ServiceLocator::render()
 	{
 		ui_service->render();
 		graphic_service->render();
+		level_service->render();
+		player_service->render();
 	}
 
 	void ServiceLocator::clearAllServices()
@@ -60,6 +72,8 @@ namespace Global
 		delete(sound_service);
 		delete(event_service);
 		delete(time_service);
+		delete(level_service);
+		delete(player_service);
 	}
 
 	ServiceLocator* ServiceLocator::getInstance()
@@ -77,6 +91,12 @@ namespace Global
 	UIService* ServiceLocator::getUIService() { return ui_service; }
 
 	Time::TimeService* ServiceLocator::getTimeService() { return time_service; }
+
+	Level::LevelService* ServiceLocator::getLevelService() { return level_service; }
+
+	Player::PlayerService* ServiceLocator::getPlayeService() { return player_service; }
+
+	Element::ElementService* ServiceLocator::getElementService(){ return element_service; }
 
 	void ServiceLocator::deleteServiceLocator() { delete(this); }
 }
